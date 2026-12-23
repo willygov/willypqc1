@@ -132,8 +132,10 @@ button{cursor:pointer;border:0;background:none}
 .lang .sep{color:var(--line-strong)}
 
 /* estimate */
-.estimate{margin-top:14px;padding:12px 14px;border:.5px solid var(--line);border-radius:12px;display:grid;grid-template-rows:1fr;transition:grid-template-rows .26s var(--ease),opacity .22s,margin .26s var(--ease),padding .26s var(--ease)}
-.estimate[hidden]{display:none}
+.estimate{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;pointer-events:none;transition:grid-template-rows .26s var(--ease),opacity .2s var(--ease),margin-top .26s var(--ease)}
+.estimate.open{grid-template-rows:1fr;opacity:1;margin-top:14px;pointer-events:auto}
+.estimate-wrap{overflow:hidden}
+.estimate-box{padding:12px 14px;border:.5px solid var(--line);border-radius:12px}
 .estimate .eh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12.5px;color:var(--mute);margin-bottom:6px}
 .estimate ul{list-style:none;padding:0}
 .estimate li{display:flex;justify-content:space-between;gap:16px;font-size:14px;padding:3px 0;color:var(--ink-2)}
@@ -515,10 +517,12 @@ footer p{max-width:640px;line-height:1.55}
           <button class="chip" type="button" data-id="space" aria-pressed="false" data-i18n="chSpace">Space or livestream</button>
           <button class="chip" type="button" data-id="mod" aria-pressed="false" data-i18n="chMod">Community moderation</button>
         </div>
-        <div class="estimate" id="estimate" hidden aria-live="polite">
-          <div class="eh"><span data-i18n="estH">Estimated rates</span><span>USD</span></div>
-          <ul id="est-list"></ul>
-          <p class="en" data-i18n="negotiableLong">All rates are negotiable.</p>
+        <div class="estimate" id="estimate" aria-hidden="true" aria-live="polite">
+          <div class="estimate-wrap"><div class="estimate-box">
+            <div class="eh"><span data-i18n="estH">Estimated rates</span><span>USD</span></div>
+            <ul id="est-list"></ul>
+            <p class="en" data-i18n="negotiableLong">All rates are negotiable.</p>
+          </div></div>
         </div>
         <div class="fields">
           <label class="field"><span class="lbl" data-i18n="lProject">Project</span><input id="f-project" type="text" placeholder="Your project or name" data-i18n-placeholder="pProject" autocomplete="organization"></label>
@@ -786,13 +790,17 @@ footer p{max-width:640px;line-height:1.55}
   }
   function renderEstimate(){
     var sel=ordered();
-    est.hidden=!sel.length;
-    estList.textContent='';
-    sel.forEach(function(id){
-      var li=document.createElement('li'), s=document.createElement('span'), b=document.createElement('b');
-      s.textContent=svcName(id); b.textContent=t('e'+key(id)); b.className='num';
-      li.appendChild(s); li.appendChild(b); estList.appendChild(li);
-    });
+    var has=sel.length>0;
+    est.classList.toggle('open',has);
+    est.setAttribute('aria-hidden',String(!has));
+    if(has){
+      estList.textContent='';
+      sel.forEach(function(id){
+        var li=document.createElement('li'), s=document.createElement('span'), b=document.createElement('b');
+        s.textContent=svcName(id); b.textContent=t('e'+key(id)); b.className='num';
+        li.appendChild(s); li.appendChild(b); estList.appendChild(li);
+      });
+    }
   }
   function subject(){
     var p=F.project.value.trim();

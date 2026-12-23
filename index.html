@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Willy, Trader and Creator</title>
+<meta name="description" content="Willy (@willypqc) is a crypto trader and content creator. Thread ghostwriting, video sponsorships, Space hosting and community moderation. All rates are negotiable.">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23007AFF'/%3E%3Ctext x='16' y='22' font-family='-apple-system,Helvetica,Arial' font-size='17' font-weight='600' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+(function(){try{var q=new URLSearchParams(location.search).get('theme'),t=q||localStorage.getItem('willy-theme');
+if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;
+else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';
+else document.documentElement.dataset.theme='light';}catch(e){document.documentElement.dataset.theme='light'}})();
+</script>
+<style>
+:root{
+  color-scheme:light;
+  --canvas:#F5F6F8;
+  --dot:rgba(17,24,39,.075);
+  --card:rgba(255,255,255,.85);
+  --card-solid:#fff;
+  --inset:rgba(120,120,128,.10);
+  --inset-strong:rgba(120,120,128,.16);
+  --ink:#1c1c1e;
+  --ink-2:#3a3a3c;
+  --mute:#6e6e73;
+  --faint:#8e8e93;
+  --line:rgba(60,60,67,.12);
+  --hair:rgba(255,255,255,.9);
+  --border:rgba(0,0,0,.055);
+  --blue:#007AFF;
+  --blue-press:#0066d6;
+  --blue-soft:rgba(0,122,255,.10);
+  --green:#34C759;
+  --red:#FF3B30;
+  --shadow:0 0 0 .5px var(--border),0 1px 2px rgba(15,23,42,.04),0 6px 16px -6px rgba(15,23,42,.08),0 20px 40px -20px rgba(15,23,42,.10);
+  --shadow-sm:0 0 0 .5px var(--border),0 1px 1px rgba(15,23,42,.04),0 2px 6px -2px rgba(15,23,42,.08);
+  --pill-shadow:0 0 0 .5px rgba(0,0,0,.06),0 1px 1px rgba(15,23,42,.05),0 3px 8px -3px rgba(15,23,42,.14);
+  --spring:cubic-bezier(.34,1.4,.64,1);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --r-card:24px;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --canvas:#0b0b0d;
+  --dot:rgba(255,255,255,.06);
+  --card:rgba(28,28,30,.78);
+  --card-solid:#1c1c1e;
+  --inset:rgba(118,118,128,.18);
+  --inset-strong:rgba(118,118,128,.28);
+  --ink:#f5f5f7;
+  --ink-2:#d1d1d6;
+  --mute:#98989f;
+  --faint:#7c7c82;
+  --line:rgba(235,235,245,.10);
+  --hair:rgba(255,255,255,.10);
+  --border:rgba(255,255,255,.07);
+  --blue:#0A84FF;
+  --blue-press:#3395ff;
+  --blue-soft:rgba(10,132,255,.16);
+  --shadow:0 0 0 .5px rgba(255,255,255,.06),inset 0 .5px 0 rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.4),0 12px 28px -12px rgba(0,0,0,.6);
+  --shadow-sm:0 0 0 .5px rgba(255,255,255,.07),inset 0 .5px 0 rgba(255,255,255,.08),0 2px 6px -2px rgba(0,0,0,.5);
+  --pill-shadow:0 0 0 .5px rgba(255,255,255,.08),inset 0 .5px 0 rgba(255,255,255,.10),0 3px 8px -3px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  min-height:100vh;background:var(--canvas);color:var(--ink);
+  font-size:16px;line-height:1.5;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  font-variant-numeric:tabular-nums;
+  transition:background-color .35s var(--ease),color .35s var(--ease);
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);
+  background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 40%,transparent 100%);
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 20%,#000 40%,transparent 100%);
+}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* ---------- Nav ---------- */
+.nav-wrap{position:sticky;top:0;z-index:50;padding:14px 20px 0;padding-top:calc(14px + env(safe-area-inset-top,0))}
+.nav{
+  max-width:1080px;margin:auto;display:flex;align-items:center;gap:8px;
+  padding:7px 7px 7px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--card-solid) 72%,transparent);
+  -webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);
+  box-shadow:var(--shadow);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;padding-right:8px;min-width:0}
+.mono{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(180deg,#2b95ff,#0072f0);color:#fff;font-weight:600;font-size:15px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 1px 2px rgba(0,60,160,.25),0 4px 10px -4px rgba(0,122,255,.5);
+}
+.brand b{font-weight:600;font-size:15px}
+.brand span{color:var(--mute);font-size:14px}
+.nav-links{display:flex;gap:2px;margin:0 auto}
+.nav-links a{padding:7px 13px;border-radius:999px;font-size:14px;font-weight:500;color:var(--mute);text-decoration:none;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--inset);color:var(--ink)}
+.nav-actions{display:flex;align-items:center;gap:6px;margin-left:auto}
+
+/* theme toggle: iOS-style switch with sun/moon */
+.theme{
+  position:relative;width:62px;height:34px;border-radius:999px;background:var(--inset-strong);
+  box-shadow:inset 0 0 0 .5px var(--border),inset 0 1px 2px rgba(0,0,0,.05);
+  transition:background .3s var(--ease);flex:none;
+}
+.theme .knob{
+  position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;
+  background:var(--card-solid);box-shadow:var(--pill-shadow);
+  display:grid;place-items:center;color:#f5a524;
+  transition:transform .45s var(--spring),color .3s;
+}
+.theme svg{width:16px;height:16px;position:absolute;transition:opacity .25s,transform .45s var(--spring)}
+.theme .moon{opacity:0;transform:rotate(-60deg) scale(.6);color:#ffd60a}
+.theme .sun{opacity:1}
+:root[data-theme="dark"] .theme .knob{transform:translateX(28px)}
+:root[data-theme="dark"] .theme .sun{opacity:0;transform:rotate(60deg) scale(.6)}
+:root[data-theme="dark"] .theme .moon{opacity:1;transform:none}
+.theme:active .knob{width:32px}
+:root[data-theme="dark"] .theme:active .knob{transform:translateX(24px)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:40px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:600;
+  text-decoration:none;white-space:nowrap;user-select:none;
+  transition:transform .35s var(--spring),box-shadow .25s var(--ease),background .2s,color .2s,filter .2s;
+}
+.btn:active{transform:scale(.955)}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-primary{
+  color:#fff;background:linear-gradient(180deg,#2b95ff 0%,#0077f5 55%,#006be6 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.08),0 0 0 .5px rgba(0,70,180,.35),0 1px 2px rgba(0,60,160,.25),0 6px 14px -6px rgba(0,122,255,.55);
+}
+.btn-primary:hover{filter:brightness(1.04)}
+.btn-primary:active{box-shadow:inset 0 1px 2px rgba(0,0,0,.15),0 0 0 .5px rgba(0,70,180,.35)}
+.btn-glass{
+  color:var(--ink);background:linear-gradient(180deg,var(--card-solid),color-mix(in srgb,var(--card-solid) 92%,var(--canvas)));
+  box-shadow:var(--pill-shadow);
+}
+.btn-glass:hover{box-shadow:var(--pill-shadow),0 6px 14px -8px rgba(15,23,42,.25)}
+.btn-sm{min-height:34px;padding:0 14px;font-size:14px}
+.nav .btn-primary{min-height:34px;padding:0 15px;font-size:14px}
+
+/* ---------- Layout ---------- */
+main{max-width:1080px;margin:0 auto;padding:28px 20px 56px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.sticky{position:sticky;top:86px;display:flex;flex-direction:column;gap:18px}
+
+.card{
+  position:relative;border-radius:var(--r-card);
+  background:var(--card);
+  -webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);
+  box-shadow:var(--shadow);
+  transition:background-color .35s var(--ease),box-shadow .35s var(--ease);
+}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 var(--hair)}
+.pad{padding:24px}
+.eyebrow{font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
+h2.sec{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.25}
+.sub{color:var(--mute);font-size:14.5px}
+
+/* profile */
+.profile{padding:26px 24px 22px}
+.p-top{display:flex;align-items:center;gap:16px}
+.avatar{
+  width:64px;height:64px;border-radius:20px;flex:none;display:grid;place-items:center;
+  font-size:28px;font-weight:600;color:#fff;letter-spacing:-.03em;
+  background:linear-gradient(160deg,#3b3b40 0%,#1c1c1e 60%,#0e0e10 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 .5px rgba(0,0,0,.2),0 8px 18px -8px rgba(0,0,0,.45);
+  position:relative;
+}
+.avatar::after{content:"";position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--card-solid)}
+.p-name h1{font-size:28px;font-weight:700;letter-spacing:-.035em;line-height:1.1}
+.p-name .role{color:var(--mute);font-size:15px;margin-top:3px}
+.handle{
+  display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:3px 9px 3px 7px;border-radius:999px;
+  background:var(--inset);font-size:13px;font-weight:500;color:var(--ink-2);text-decoration:none;
+  transition:background .2s,transform .35s var(--spring);
+}
+.handle:hover{background:var(--inset-strong)}
+.handle:active{transform:scale(.95)}
+.handle svg{width:12px;height:12px}
+.p-about{margin-top:20px;display:flex;flex-direction:column;gap:10px;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.p-actions{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap}
+.p-actions .btn{flex:1 1 auto}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;padding-top:18px;border-top:.5px solid var(--line)}
+.stat{display:flex;flex-direction:column;gap:2px;text-decoration:none;padding:2px 0;min-width:0}
+.stat+.stat{padding-left:18px;border-left:.5px solid var(--line)}
+.stat .k{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:13px;font-weight:500}
+.stat .k svg{width:14px;height:14px}
+.stat .v{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
+.stat .v small{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0}
+.stat .go{font-size:12.5px;color:var(--faint)}
+a.stat:hover .go{color:var(--blue)}
+
+.principles{padding:20px 22px}
+.principles ul{list-style:none;padding:0;display:flex;flex-direction:column}
+.principles li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;font-size:14.5px;color:var(--ink-2)}
+.principles li+li{border-top:.5px solid var(--line)}
+.principles li:first-child{padding-top:2px}.principles li:last-child{padding-bottom:2px}
+.ico{
+  width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+  background:var(--inset);color:var(--ink-2);
+  box-shadow:inset 0 .5px 0 var(--hair);
+}
+.ico svg{width:16px;height:16px}
+.principles b{display:block;font-weight:600;color:var(--ink);font-size:14.5px}
+.principles span{color:var(--mute);font-size:13.5px}
+
+/* ---------- Services ---------- */
+.services{padding:22px 14px 12px}
+.s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 10px 16px}
+.s-head .sub{margin-top:3px}
+.s-head .note{font-size:13px;color:var(--mute);display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.s-head .note svg{width:13px;height:13px}
+
+.seg{
+  position:relative;display:flex;padding:3px;border-radius:999px;background:var(--inset);
+  box-shadow:inset 0 0 0 .5px var(--border),inset 0 1px 2px rgba(0,0,0,.035);
+  margin:0 8px 8px;overflow-x:auto;scrollbar-width:none;
+}
+.seg::-webkit-scrollbar{display:none}
+.seg .ind{
+  position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;
+  background:var(--card-solid);box-shadow:var(--pill-shadow);
+  transition:transform .5s var(--spring),width .5s var(--spring);
+  will-change:transform,width;
+}
+:root[data-theme="dark"] .seg .ind{background:#48484a}
+.seg button{
+  position:relative;z-index:1;flex:1 1 0;min-width:max-content;padding:7px 14px;border-radius:999px;
+  font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;
+  transition:color .25s,transform .35s var(--spring);
+}
+.seg button:active{transform:scale(.96)}
+.seg button[aria-selected="true"]{color:var(--ink);font-weight:600}
+.seg button .c{color:var(--faint);font-weight:500;margin-left:4px;font-size:12.5px}
+
+.rows{list-style:none;padding:0;display:flex;flex-direction:column}
+.row{border-radius:16px;transition:opacity .3s var(--ease),transform .45s var(--spring),background .2s}
+.row[hidden]{display:none}
+.row + .row{position:relative}
+.row + .row::before{content:"";position:absolute;left:58px;right:12px;top:0;height:.5px;background:var(--line);transition:opacity .2s}
+.row.open + .row::before,.row.open::before{opacity:0}
+.row-btn{
+  width:100%;display:grid;grid-template-columns:36px minmax(0,1fr) auto 22px;align-items:center;gap:12px;
+  padding:13px 12px;border-radius:16px;text-align:left;
+  transition:background .2s;
+}
+.row-btn:hover{background:color-mix(in srgb,var(--inset) 70%,transparent)}
+.row.open .row-btn{background:color-mix(in srgb,var(--inset) 80%,transparent)}
+.row-btn:active .svc-ico{transform:scale(.92)}
+.svc-ico{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;
+  transition:transform .35s var(--spring);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.12),0 4px 10px -4px rgba(0,0,0,.25);
+}
+.svc-ico svg{width:18px;height:18px}
+.i-write{background:linear-gradient(180deg,#ffb340,#ff9500)}
+.i-mention{background:linear-gradient(180deg,#ff6b6b,#ff3b30)}
+.i-review{background:linear-gradient(180deg,#bf7bf5,#af52de)}
+.i-space{background:linear-gradient(180deg,#5ac8fa,#32ade6)}
+.i-mod{background:linear-gradient(180deg,#5be07a,#34c759)}
+.row-t{min-width:0}
+.row-t b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.row-t span{display:block;color:var(--mute);font-size:13px;margin-top:1px}
+.price{text-align:right;white-space:nowrap}
+.price b{display:block;font-weight:600;font-size:15.5px;letter-spacing:-.015em}
+.price small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}
+.chev{width:22px;height:22px;display:grid;place-items:center;color:var(--faint);transition:transform .5s var(--spring),color .2s}
+.chev svg{width:14px;height:14px}
+.row.open .chev{transform:rotate(180deg);color:var(--ink)}
+.panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s var(--ease)}
+.row.open .panel{grid-template-rows:1fr}
+.panel>div{overflow:hidden;min-height:0}
+.panel-in{padding:12px 12px 14px 60px;opacity:0;transform:translateY(-4px);transition:opacity .3s .05s,transform .45s var(--ease)}
+.row.open .panel-in{opacity:1;transform:none}
+.panel-in p{color:var(--ink-2);font-size:14.5px;line-height:1.55}
+.panel-in .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:var(--inset);font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.panel-in .add{
+  margin-top:12px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px 0 10px;border-radius:999px;
+  font-size:13.5px;font-weight:600;color:var(--blue);background:var(--blue-soft);
+  transition:transform .35s var(--spring),background .2s;
+}
+.panel-in .add:active{transform:scale(.95)}
+.panel-in .add svg{width:14px;height:14px}
+.panel-in .add[aria-pressed="true"]{background:var(--blue);color:#fff}
+.s-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 12px 6px;margin-top:4px;border-top:.5px solid var(--line);font-size:13px;color:var(--mute)}
+
+/* ---------- Brief builder ---------- */
+.brief{padding:22px}
+.b-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.b-head .sub{margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 13px;border-radius:999px;
+  font-size:13.5px;font-weight:500;color:var(--ink-2);background:var(--card-solid);
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s var(--spring),background .2s,color .2s,box-shadow .2s;
+}
+:root[data-theme="dark"] .chip{background:#2c2c2e}
+.chip:hover{box-shadow:var(--pill-shadow)}
+.chip:active{transform:scale(.95)}
+.chip .tick{width:0;opacity:0;overflow:hidden;transition:width .35s var(--spring),opacity .2s;display:inline-flex}
+.chip .tick svg{width:14px;height:14px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--canvas);box-shadow:0 1px 2px rgba(0,0,0,.15),0 4px 10px -4px rgba(0,0,0,.3)}
+.chip[aria-pressed="true"] .tick{width:14px;opacity:1}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.field{position:relative;display:block}
+.field.full{grid-column:1/-1}
+.field .lbl{position:absolute;left:14px;top:8px;font-size:11.5px;font-weight:500;color:var(--mute);pointer-events:none}
+.field input,.field textarea{
+  width:100%;border:0;outline:0;border-radius:14px;background:var(--inset);
+  box-shadow:inset 0 0 0 .5px var(--border);
+  padding:24px 14px 8px;font-size:15px;color:var(--ink);
+  transition:box-shadow .2s,background .2s;
+}
+.field textarea{resize:vertical;min-height:96px;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:var(--faint)}
+.field input:focus,.field textarea:focus{box-shadow:inset 0 0 0 2px var(--blue);background:var(--card-solid)}
+.preview{
+  margin-top:14px;border-radius:16px;padding:14px 16px;background:var(--inset);
+  box-shadow:inset 0 0 0 .5px var(--border);
+}
+.preview .ph{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mute);font-weight:500;margin-bottom:6px}
+.preview pre{font:inherit;font-size:13.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;color:var(--ink-2)}
+.b-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.b-actions .btn{flex:1 1 160px}
+
+/* ---------- Contact ---------- */
+.contact{padding:22px}
+.mail-field{
+  margin-top:14px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:18px;
+  background:var(--inset);box-shadow:inset 0 0 0 .5px var(--border);
+}
+.mail-field .m{flex:1;min-width:0}
+.mail-field .m small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
+.mail-field .m a{display:block;font-size:16px;font-weight:500;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy{
+  position:relative;min-width:92px;min-height:36px;padding:0 14px;border-radius:12px;font-size:14px;font-weight:600;
+  background:var(--card-solid);color:var(--ink);box-shadow:var(--pill-shadow);
+  display:inline-grid;place-items:center;overflow:hidden;
+  transition:transform .35s var(--spring),background .25s,color .25s;
+}
+:root[data-theme="dark"] .copy{background:#3a3a3c}
+.copy:active{transform:scale(.93)}
+.copy span{display:inline-flex;align-items:center;gap:6px;grid-area:1/1;transition:opacity .25s,transform .45s var(--spring)}
+.copy span svg{width:15px;height:15px}
+.copy .done{opacity:0;transform:translateY(10px) scale(.8);color:#fff}
+.copy.ok{background:var(--green);color:#fff}
+.copy.ok .idle{opacity:0;transform:translateY(-10px) scale(.8)}
+.copy.ok .done{opacity:1;transform:none}
+.c-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+
+/* ---------- Footer ---------- */
+footer{max-width:1080px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer p{max-width:640px;line-height:1.55}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0));z-index:90;
+  transform:translate(-50%,20px) scale(.96);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--card-solid) 80%,transparent);
+  -webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);
+  box-shadow:var(--shadow);font-size:14px;font-weight:500;
+  transition:opacity .3s,transform .5s var(--spring);
+}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast .ok-ico{width:20px;height:20px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff}
+.toast .ok-ico svg{width:12px;height:12px}
+
+/* entrance */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .7s var(--ease) backwards;animation-delay:calc(var(--i,0)*60ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.99)}}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:880px){
+  .grid{grid-template-columns:1fr}
+  .sticky{position:static}
+  .nav-links{display:none}
+}
+@media (max-width:520px){
+  main{padding:18px 14px 40px}
+  .nav-wrap{padding:10px 12px 0}
+  .brand>span:not(.mono){display:none}
+  .pad,.brief,.contact{padding:20px 16px}
+  .profile{padding:22px 18px 18px}
+  .services{padding:20px 8px 10px}
+  .s-head{padding:0 10px 14px;flex-direction:column;align-items:flex-start;gap:6px}
+  .seg{margin:0 6px 6px}
+  .seg button{padding:7px 11px;font-size:13.5px}
+  .row-btn{grid-template-columns:34px minmax(0,1fr) auto 18px;gap:10px;padding:12px 8px}
+  .svc-ico{width:34px;height:34px;border-radius:10px}
+  .row-t b{font-size:15px}
+  .price b{font-size:14.5px}
+  .price small{font-size:12px}
+  .row + .row::before{left:52px;right:8px}
+  .panel-in{padding:10px 10px 14px 52px}
+  .fields{grid-template-columns:1fr}
+  .c-actions{grid-template-columns:1fr}
+  .p-name h1{font-size:26px}
+  .stat .v{font-size:24px}
+  footer{padding:0 16px 32px}
+}
+@media (max-width:520px){
+  .seg button{padding:7px 8px;font-size:13px}
+  .seg button .c{display:none}
+}
+@media (max-width:370px){
+  .price{display:none}
+  .row-btn{grid-template-columns:34px minmax(0,1fr) 18px}
+  .row-t .m-price{display:block}
+}
+.row-t .m-price{display:none;color:var(--ink-2);font-weight:500}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;transition-duration:.001ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Willy, back to top">
+      <span class="mono" aria-hidden="true">W</span><b>Willy</b><span>@willypqc</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work with me</a>
+      <a href="#brief">Start a project</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme" id="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="knob" aria-hidden="true">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.75A9.5 9.5 0 1 0 21.25 15.4a.6.6 0 0 0-.75-.8Z"/></svg>
+        </span>
+      </button>
+      <a class="btn btn-primary" href="mailto:willypqc1@gmail.com?subject=Collaboration">Email me</a>
+    </div>
+  </nav>
+</div>
+
+<main id="top">
+  <div class="grid">
+    <!-- LEFT: profile -->
+    <div class="col sticky" id="about">
+      <section class="card profile rise" style="--i:0" aria-labelledby="name">
+        <div class="p-top">
+          <div class="avatar" aria-hidden="true">W</div>
+          <div class="p-name">
+            <h1 id="name">Hi, I’m Willy.</h1>
+            <p class="role">Crypto trader and content creator</p>
+            <a class="handle" href="https://x.com/willypqc" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.4 3.9H6.5L17.8 20Z"/></svg>
+              @willypqc
+            </a>
+          </div>
+        </div>
+        <div class="p-about">
+          <p>You can find me on X as @willypqc. I talk about the crypto market and share my process as a trader.</p>
+          <p>I’m open to meeting people, learning together and collaborating. I’d rather talk honestly about risk than promise profits.</p>
+        </div>
+        <div class="p-actions">
+          <a class="btn btn-primary" href="#brief">Start a project</a>
+          <a class="btn btn-glass" href="#work">See rates</a>
+        </div>
+        <div class="stats">
+          <a class="stat" href="https://youtube.com/@willypqc" target="_blank" rel="noopener">
+            <span class="k"><svg viewBox="0 0 24 17" aria-hidden="true"><rect width="24" height="17" rx="4.5" fill="#FF0000"/><path d="M9.6 4.8 16 8.5 9.6 12.2Z" fill="#fff"/></svg>YouTube</span>
+            <span class="v num" id="subs" aria-label="372K">372K</span>
+            <span class="go">subscribers · @willypqc</span>
+          </a>
+          <a class="stat" href="https://x.com/willypqc" target="_blank" rel="noopener">
+            <span class="k"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.4 3.9H6.5L17.8 20Z"/></svg>X</span>
+            <span class="v">@willypqc</span>
+            <span class="go">Follow along on X</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="card principles rise" style="--i:1" aria-label="How I work">
+        <ul>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.3 7.5 9.5 4.4-1.2 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b>Honest about risk</b><span>No profit promises. Crypto is high risk.</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div><b>Rates are flexible</b><span>All rates are negotiable. Tell me your budget.</span></div></li>
+          <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><div><b>Sponsored work is labeled</b><span>Paid posts and mentions are always disclosed.</span></div></li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- RIGHT: services, brief, contact -->
+    <div class="col">
+      <section class="card services rise" style="--i:1" id="work" aria-labelledby="work-h">
+        <div class="s-head">
+          <div>
+            <h2 class="sec" id="work-h">Work with me</h2>
+            <p class="sub">Writing, video, live sessions and community.</p>
+          </div>
+          <span class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg>Tap a row for details</span>
+        </div>
+
+        <div class="seg" role="tablist" aria-label="Filter services" id="seg">
+          <span class="ind" aria-hidden="true"></span>
+          <button role="tab" type="button" data-f="all" aria-selected="true">All<span class="c num">5</span></button>
+          <button role="tab" type="button" data-f="writing" aria-selected="false">Writing<span class="c num">1</span></button>
+          <button role="tab" type="button" data-f="video" aria-selected="false">Video &amp; Live<span class="c num">3</span></button>
+          <button role="tab" type="button" data-f="community" aria-selected="false">Community<span class="c num">1</span></button>
+        </div>
+
+        <ul class="rows" id="rows">
+          <li class="row" data-cat="writing" data-id="thread">
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="p-thread">
+              <span class="svc-ico i-write" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              <span class="row-t"><b>Thread ghostwriting</b><span>Writing<span class="m-price num"> · $20–75 per thread</span></span></span>
+              <span class="price"><b class="num">$20–75</b><small>per thread</small></span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="panel" id="p-thread"><div><div class="panel-in">
+              <p>Threads written in your voice about your project, launch or idea, ready to post from your account.</p>
+              <div class="meta"><span class="tag num">$20–75 per thread</span><span class="tag">Rate negotiable</span></div>
+              <button class="add" type="button" data-add="thread" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to brief</span></button>
+            </div></div></div>
+          </li>
+
+          <li class="row" data-cat="video" data-id="mention">
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="p-mention">
+              <span class="svc-ico i-mention" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 15-6v14L3 13Z"/><path d="M3 11H2v2h1"/><path d="M7 14.5V19a1.5 1.5 0 0 0 3 0v-3.3"/><path d="M21 9v6"/></svg></span>
+              <span class="row-t"><b>Sponsor mention in a video</b><span>Video and live<span class="m-price num"> · $15–25 per 1,000 views</span></span></span>
+              <span class="price"><b class="num">$15–25</b><small>per 1,000 views</small></span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="panel" id="p-mention"><div><div class="panel-in">
+              <p>A sponsored mention of your project inside one of my videos. Priced per 1,000 views, and always labeled as sponsored.</p>
+              <div class="meta"><span class="tag num">$15–25 per 1,000 views</span><span class="tag">Rate negotiable</span></div>
+              <button class="add" type="button" data-add="mention" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to brief</span></button>
+            </div></div></div>
+          </li>
+
+          <li class="row" data-cat="video" data-id="review">
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="p-review">
+              <span class="svc-ico i-review" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke-width="2"/><path d="M10 9.2v5.6l4.6-2.8Z"/></svg></span>
+              <span class="row-t"><b>Full review or tutorial</b><span>Video and live<span class="m-price num"> · $25–40 per 1,000 views</span></span></span>
+              <span class="price"><b class="num">$25–40</b><small>per 1,000 views</small></span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="panel" id="p-review"><div><div class="panel-in">
+              <p>A dedicated video reviewing your product or walking viewers through how to use it, step by step.</p>
+              <div class="meta"><span class="tag num">$25–40 per 1,000 views</span><span class="tag">Rate negotiable</span></div>
+              <button class="add" type="button" data-add="review" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to brief</span></button>
+            </div></div></div>
+          </li>
+
+          <li class="row" data-cat="video" data-id="space">
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="p-space">
+              <span class="svc-ico i-space" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg></span>
+              <span class="row-t"><b>Hosting a Space or livestream</b><span>Video and live<span class="m-price num"> · $50–200 per session</span></span></span>
+              <span class="price"><b class="num">$50–200</b><small>per session</small></span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="panel" id="p-space"><div><div class="panel-in">
+              <p>I host a Space on X or a livestream for your project, guiding the conversation and keeping it on topic.</p>
+              <div class="meta"><span class="tag num">$50–200 per session</span><span class="tag">Rate negotiable</span></div>
+              <button class="add" type="button" data-add="space" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to brief</span></button>
+            </div></div></div>
+          </li>
+
+          <li class="row" data-cat="community" data-id="mod">
+            <button class="row-btn" type="button" aria-expanded="false" aria-controls="p-mod">
+              <span class="svc-ico i-mod" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V20"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 20v-1.5a4 4 0 0 0-3-3.85"/><path d="M15.5 4.15a3.5 3.5 0 0 1 0 6.7"/></svg></span>
+              <span class="row-t"><b>Community moderation</b><span>Discord or Telegram<span class="m-price num"> · $200–600 per month</span></span></span>
+              <span class="price"><b class="num">$200–600</b><small>per month</small></span>
+              <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+            </button>
+            <div class="panel" id="p-mod"><div><div class="panel-in">
+              <p>Day-to-day moderation of your Discord or Telegram community, so members get answers and spam stays out.</p>
+              <div class="meta"><span class="tag">Discord or Telegram</span><span class="tag num">$200–600 per month</span><span class="tag">Rate negotiable</span></div>
+              <button class="add" type="button" data-add="mod" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to brief</span></button>
+            </div></div></div>
+          </li>
+        </ul>
+        <div class="s-foot"><span>All rates are negotiable.</span><span>USD</span></div>
+      </section>
+
+      <section class="card brief rise" style="--i:2" id="brief" aria-labelledby="brief-h">
+        <div class="b-head">
+          <div>
+            <h2 class="sec" id="brief-h">Start a project</h2>
+            <p class="sub">Email me your project, what you need, timing and budget.</p>
+          </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="What do you need?">
+          <button class="chip" type="button" data-id="thread" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Thread ghostwriting</button>
+          <button class="chip" type="button" data-id="mention" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Sponsor mention</button>
+          <button class="chip" type="button" data-id="review" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Review or tutorial</button>
+          <button class="chip" type="button" data-id="space" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Space or livestream</button>
+          <button class="chip" type="button" data-id="mod" aria-pressed="false"><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Community moderation</button>
+        </div>
+        <div class="fields">
+          <label class="field"><span class="lbl">Project</span><input id="f-project" type="text" placeholder="Your project or name" autocomplete="organization"></label>
+          <label class="field"><span class="lbl">Timing</span><input id="f-timing" type="text" placeholder="e.g. next week, this month"></label>
+          <label class="field"><span class="lbl">Budget (USD)</span><input id="f-budget" type="text" inputmode="decimal" placeholder="e.g. 150"></label>
+          <label class="field"><span class="lbl">Your email or X handle</span><input id="f-from" type="text" placeholder="So I can reply"></label>
+          <label class="field full"><span class="lbl">Details</span><textarea id="f-details" placeholder="What you need, links, anything useful."></textarea></label>
+        </div>
+        <div class="preview" aria-live="polite">
+          <div class="ph"><span>Email preview</span><span>to willypqc1@gmail.com</span></div>
+          <pre id="preview"></pre>
+        </div>
+        <div class="b-actions">
+          <a class="btn btn-primary" id="send" href="mailto:willypqc1@gmail.com?subject=Collaboration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Open in email</a>
+          <button class="btn btn-glass" id="copy-brief" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy brief</span></button>
+        </div>
+      </section>
+
+      <section class="card contact rise" style="--i:3" id="contact" aria-labelledby="contact-h">
+        <h2 class="sec" id="contact-h">Contact</h2>
+        <p class="sub">Prefer to write your own email? Copy the address or reach me on X.</p>
+        <div class="mail-field">
+          <div class="m"><small>Email</small><a href="mailto:willypqc1@gmail.com?subject=Collaboration" id="email-text">willypqc1@gmail.com</a></div>
+          <button class="copy" id="copy-email" type="button" aria-label="Copy email address">
+            <span class="idle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</span>
+            <span class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Copied</span>
+          </button>
+        </div>
+        <div class="c-actions">
+          <a class="btn btn-primary" href="mailto:willypqc1@gmail.com?subject=Collaboration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>Send an email</a>
+          <a class="btn btn-glass" href="https://x.com/willypqc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L8.4 3.9H6.5L17.8 20Z"/></svg>Find me on X</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Sponsored work is always labeled. Not financial advice. Crypto is high risk and you can lose all your capital.</p>
+  <p>© <span id="year" class="num">2026</span> Willy · @willypqc</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="ok-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span id="toast-msg">Copied</span></div>
+
+<script>
+(function(){
+  var root=document.documentElement, calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  /* theme */
+  var themeBtn=$('#theme');
+  function isDark(){return root.dataset.theme==='dark'}
+  function syncTheme(){themeBtn.setAttribute('aria-checked',String(isDark()));
+    var m=$('meta[name="theme-color"]'); if(m)m.setAttribute('content',isDark()?'#0b0b0d':'#F5F6F8');}
+  themeBtn.addEventListener('click',function(){
+    root.dataset.theme=isDark()?'light':'dark';
+    try{localStorage.setItem('willy-theme',root.dataset.theme)}catch(e){}
+    syncTheme();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',function(e){
+    var saved=null; try{saved=localStorage.getItem('willy-theme')}catch(x){}
+    if(!saved){root.dataset.theme=e.matches?'dark':'light';syncTheme();}
+  });
+  syncTheme();
+
+  /* toast */
+  var toast=$('#toast'), toastMsg=$('#toast-msg'), toastT;
+  function showToast(msg){toastMsg.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show')},1800);}
+
+  function copyText(text){
+    try{ if(fallback()) return Promise.resolve(); }catch(e){}
+    if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(text)}
+    return Promise.reject();
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
+      document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+      document.body.removeChild(ta);return ok;
+    }
+  }
+
+  /* copy email */
+  var copyEmail=$('#copy-email'), emailT;
+  copyEmail.addEventListener('click',function(){
+    copyText('willypqc1@gmail.com').then(function(){
+      copyEmail.classList.add('ok');copyEmail.setAttribute('aria-label','Email copied');
+      showToast('Email copied');
+      clearTimeout(emailT);emailT=setTimeout(function(){copyEmail.classList.remove('ok');copyEmail.setAttribute('aria-label','Copy email address')},1800);
+    },function(){
+      var r=document.createRange();r.selectNode($('#email-text'));var s=getSelection();s.removeAllRanges();s.addRange(r);
+      showToast('Press Ctrl+C to copy');
+    });
+  });
+
+  /* segmented filter */
+  var seg=$('#seg'), ind=$('.ind',seg), tabs=$$('button',seg), rows=$$('.row');
+  function moveInd(btn){ind.style.width=btn.offsetWidth+'px';ind.style.transform='translateX('+btn.offsetLeft+'px)';}
+  /* ind is positioned at left:0 inside padding box; offsetLeft is relative to padding edge of seg */
+  function current(){return tabs.filter(function(t){return t.getAttribute('aria-selected')==='true'})[0]||tabs[0]}
+  function filter(f){
+    rows.forEach(function(r){
+      var show=f==='all'||r.dataset.cat===f;
+      if(show&&r.hidden){r.hidden=false;if(!calm){r.animate([{opacity:0,transform:'translateY(6px) scale(.985)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'})}}
+      else if(!show){r.hidden=true;r.classList.remove('open');$('.row-btn',r).setAttribute('aria-expanded','false');}
+    });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(o){o.setAttribute('aria-selected',String(o===t))});
+      moveInd(t);filter(t.dataset.f);
+      t.scrollIntoView&&t.scrollIntoView({block:'nearest',inline:'nearest',behavior:calm?'auto':'smooth'});
+    });
+    t.addEventListener('keydown',function(e){
+      var i=tabs.indexOf(t),n=null;
+      if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];
+      if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];
+      if(n){e.preventDefault();n.focus();n.click();}
+    });
+  });
+  function placeInd(){ind.style.transition='none';moveInd(current());requestAnimationFrame(function(){ind.style.transition=''})}
+  placeInd();
+  addEventListener('resize',placeInd);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeInd);
+
+  /* accordions */
+  $$('.row-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var row=b.closest('.row'), open=!row.classList.contains('open');
+      rows.forEach(function(r){r.classList.remove('open');$('.row-btn',r).setAttribute('aria-expanded','false')});
+      if(open){row.classList.add('open');b.setAttribute('aria-expanded','true');}
+    });
+  });
+
+  /* brief builder */
+  var SERVICES={
+    thread:{name:'Thread ghostwriting',rate:'$20–75 per thread'},
+    mention:{name:'Sponsor mention in a video',rate:'$15–25 per 1,000 views'},
+    review:{name:'Full review or tutorial',rate:'$25–40 per 1,000 views'},
+    space:{name:'Hosting a Space or livestream',rate:'$50–200 per session'},
+    mod:{name:'Community moderation (Discord or Telegram)',rate:'$200–600 per month'}
+  };
+  var picked=[];
+  var F={project:$('#f-project'),timing:$('#f-timing'),budget:$('#f-budget'),from:$('#f-from'),details:$('#f-details')};
+  var preview=$('#preview'), send=$('#send');
+  function build(){
+    var L=[];
+    L.push('Hi Willy,');L.push('');
+    if(picked.length){
+      L.push(picked.length>1?'I’d like to talk about:':'I’d like to talk about:');
+      picked.forEach(function(id){L.push('- '+SERVICES[id].name+' ('+SERVICES[id].rate+')')});
+    } else L.push('I’d like to talk about working together.');
+    L.push('');
+    if(F.project.value.trim())L.push('Project: '+F.project.value.trim());
+    if(F.timing.value.trim())L.push('Timing: '+F.timing.value.trim());
+    if(F.budget.value.trim())L.push('Budget: '+(/^\$/.test(F.budget.value.trim())?'':'')+F.budget.value.trim());
+    if(F.details.value.trim()){L.push('');L.push(F.details.value.trim());}
+    L.push('');
+    if(F.from.value.trim())L.push('You can reach me at '+F.from.value.trim()+'.');
+    L.push('Thanks!');
+    return L.join('\n').replace(/\n{3,}/g,'\n\n');
+  }
+  function subject(){
+    var p=F.project.value.trim();
+    var s=picked.length===1?SERVICES[picked[0]].name:'Collaboration';
+    return p?s+' · '+p:s;
+  }
+  function refresh(){
+    var body=build();
+    preview.textContent=body;
+    send.href='mailto:willypqc1@gmail.com?subject='+encodeURIComponent(subject())+'&body='+encodeURIComponent(body);
+  }
+  function setPicked(id,on){
+    var i=picked.indexOf(id);
+    if(on&&i<0)picked.push(id); if(!on&&i>=0)picked.splice(i,1);
+    $$('.chip').forEach(function(c){c.setAttribute('aria-pressed',String(picked.indexOf(c.dataset.id)>=0))});
+    $$('.add').forEach(function(a){var on2=picked.indexOf(a.dataset.add)>=0;a.setAttribute('aria-pressed',String(on2));$('span',a).textContent=on2?'Added to brief':'Add to brief';
+      $('svg',a).innerHTML=on2?'<path d="m5 12.5 4.5 4.5L19 7.5"/>':'<path d="M12 5v14M5 12h14"/>';});
+    refresh();
+  }
+  $$('.chip').forEach(function(c){c.addEventListener('click',function(){setPicked(c.dataset.id,picked.indexOf(c.dataset.id)<0)})});
+  $$('.add').forEach(function(a){a.addEventListener('click',function(){
+    var on=picked.indexOf(a.dataset.add)<0;setPicked(a.dataset.add,on);
+    if(on)showToast('Added to your brief');
+  })});
+  Object.keys(F).forEach(function(k){F[k].addEventListener('input',refresh)});
+  refresh();
+
+  var copyBrief=$('#copy-brief'), cbT;
+  copyBrief.addEventListener('click',function(){
+    copyText('Subject: '+subject()+'\n\n'+build()).then(function(){
+      $('span',copyBrief).textContent='Copied';showToast('Brief copied');
+      clearTimeout(cbT);cbT=setTimeout(function(){$('span',copyBrief).textContent='Copy brief'},1800);
+    },function(){showToast('Couldn’t copy. Use Open in email instead.')});
+  });
+
+  /* subscriber count-up */
+  var subs=$('#subs');
+  if(!calm&&'IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting)return; io.disconnect();
+      var z; (function step(t){z=z||t;var k=Math.min((t-z)/1100,1);subs.textContent=Math.round(372*(1-Math.pow(1-k,3)))+'K';if(k<1)requestAnimationFrame(step)})(performance.now());
+    },{threshold:.6});
+    io.observe(subs);
+  }
+  $('#year').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
